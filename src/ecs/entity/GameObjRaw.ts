@@ -1724,7 +1724,8 @@ export const GameObjRawPrototype: Omit<
     },
 
     trigger(this: InternalGameObjRaw, name: string, ...args: unknown[]): void {
-        this._events.trigger(name, ...args);
+        if (!isPaused(this)) this._events.trigger(name, ...args);
+        // this._events.trigger(name, ...args);
     },
 
     clearEvents(this: InternalGameObjRaw) {
